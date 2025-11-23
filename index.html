@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blue‑Collar Safety Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <h1 style="margin: 0;">Daily Safety Checklist</h1>
+      <a href="upgrade.html" style="color: #4a90e2; text-decoration: none; font-size: 0.9rem;">View Plan</a>
+    </div>
+    <form id="safetyForm">
+      <label class="checkbox-label"><input type="checkbox" name="brakes" /> Brakes checked</label>
+      <label class="checkbox-label"><input type="checkbox" name="hydraulics" /> Hydraulics safe</label>
+      <label class="checkbox-label"><input type="checkbox" name="lights" /> Lights functional</label>
+      <label class="checkbox-label"><input type="checkbox" name="ppe" /> PPE worn</label>
+      <label class="checkbox-label"><input type="checkbox" name="fuel" /> Fuel leak checked</label>
+      <div class="signature-container">
+        <p>Signature:</p>
+        <canvas id="sigPad" width="300" height="100"></canvas>
+        <button type="button" id="clearSig" class="clear-btn">Clear</button>
+      </div>
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+    <div id="statusMessage" class="status"></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

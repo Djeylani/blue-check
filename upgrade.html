@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upgrade Plan - Blue-Collar Safety Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .pricing-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .pricing-card:hover {
+      border-color: #4a90e2;
+      transform: translateY(-4px);
+    }
+
+    .pricing-card.active {
+      border-color: #4a90e2;
+      background: rgba(74, 144, 226, 0.1);
+    }
+
+    .pricing-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #4a90e2;
+      margin: 0.5rem 0;
+    }
+
+    .price-period {
+      font-size: 0.9rem;
+      color: #a0a0a0;
+    }
+
+    .features {
+      list-style: none;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+
+    .features li {
+      padding: 0.5rem 0;
+      color: #d0d0d0;
+    }
+
+    .features li:before {
+      content: "✓ ";
+      color: #4a90e2;
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+
+    .upgrade-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background: #4a90e2;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background 0.2s ease;
+    }
+
+    .upgrade-btn:hover {
+      background: #357ab8;
+    }
+
+    .upgrade-btn:disabled {
+      background: #666;
+      cursor: not-allowed;
+    }
+
+    .stats-box {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      border-left: 4px solid #4a90e2;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 0.5rem 0;
+      font-size: 0.95rem;
+    }
+
+    .stat-label {
+      color: #a0a0a0;
+    }
+
+    .stat-value {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      margin: 0.5rem 0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #4a90e2;
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <main class="container" style="max-width: 900px;">
+    <h1>Upgrade Your Plan</h1>
+
+    <div class="stats-box">
+      <div class="stat-row">
+        <span class="stat-label">Current Plan:</span>
+        <span class="stat-value" id="currentTier">Free</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Today's Submissions:</span>
+        <span class="stat-value"><span id="todayCount">0</span> / <span id="dailyLimit">2</span></span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Usage:</span>
+        <span class="stat-value" id="percentUsed">0%</span>
+      </div>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card" id="freeCard">
+        <h3>Free</h3>
+        <div class="price">$0<span class="price-period">/month</span></div>
+        <ul class="features">
+          <li>2 submissions/day</li>
+          <li>Basic PDF export</li>
+          <li>Email delivery</li>
+        </ul>
+        <button class="upgrade-btn" disabled>Current Plan</button>
+      </div>
+
+      <div class="pricing-card" id="starterCard">
+        <h3>Starter</h3>
+        <div class="price">$9<span class="price-period">/month</span></div>
+        <ul class="features">
+          <li>500 submissions/month</li>
+          <li>Custom branding</li>
+          <li>Priority support</li>
+        </ul>
+        <button class="upgrade-btn" onclick="initiateUpgrade('starter')">Upgrade Now</button>
+      </div>
+
+      <div class="pricing-card" id="proCard">
+        <h3>Pro</h3>
+        <div class="price">$29<span class="price-period">/month</span></div>
+        <ul class="features">
+          <li>2000 submissions/month</li>
+          <li>API access</li>
+          <li>Google Sheets logging</li>
+        </ul>
+        <button class="upgrade-btn" onclick="initiateUpgrade('pro')">Upgrade Now</button>
+      </div>
+
+      <div class="pricing-card" id="enterpriseCard">
+        <h3>Enterprise</h3>
+        <div class="price">Custom<span class="price-period">/month</span></div>
+        <ul class="features">
+          <li>Unlimited submissions</li>
+          <li>Dedicated domain</li>
+          <li>Custom integration</li>
+        </ul>
+        <button class="upgrade-btn" onclick="contactSales()">Contact Sales</button>
+      </div>
+    </div>
+
+    <div id="statusMessage" class="status"></div>
+  </main>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const teamId = urlParams.get('team') || 'default';
+
+    async function loadStats() {
+      try {
+        const res = await fetch(`/api/stats?teamId=${teamId}`);
+        const stats = await res.json();
+
+        document.getElementById('currentTier').textContent = stats.tier.charAt(0).toUpperCase() + stats.tier.slice(1);
+        document.getElementById('todayCount').textContent = stats.todaySubmissions;
+        document.getElementById('dailyLimit').textContent = stats.dailyLimit;
+        document.getElementById('percentUsed').textContent = stats.percentUsed + '%';
+        document.getElementById('progressFill').style.width = stats.percentUsed + '%';
+
+        // Highlight current tier
+        const tierCards = {
+          free: 'freeCard',
+          starter: 'starterCard',
+          pro: 'proCard',
+          enterprise: 'enterpriseCard',
+        };
+        if (tierCards[stats.tier]) {
+          document.getElementById(tierCards[stats.tier]).classList.add('active');
+        }
+      } catch (err) {
+        console.error('Error loading stats:', err);
+      }
+    }
+
+    async function initiateUpgrade(tier) {
+      // In production, redirect to Stripe Checkout
+      // For now, simulate upgrade
+      const statusDiv = document.getElementById('statusMessage');
+      statusDiv.textContent = 'Processing upgrade...';
+
+      try {
+        const res = await fetch('/api/upgrade', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ teamId, tier }),
+        });
+
+        if (res.ok) {
+          statusDiv.textContent = '✅ Upgrade successful! Reloading...';
+          setTimeout(() => location.reload(), 2000);
+        } else {
+          statusDiv.textContent = '❌ Upgrade failed. Try again.';
+        }
+      } catch (err) {
+        statusDiv.textContent = '❌ Error: ' + err.message;
+      }
+    }
+
+    function contactSales() {
+      window.location.href = 'mailto:sales@blue-collar-tracker.com?subject=Enterprise Plan Inquiry';
+    }
+
+    loadStats();
+  </script>
+</body>
+</html>

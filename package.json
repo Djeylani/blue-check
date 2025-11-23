@@ -1,0 +1,13 @@
+{
+  "name": "blue-collar-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'No build step needed'"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "node-fetch": "^2.6.7"
+  }
+}

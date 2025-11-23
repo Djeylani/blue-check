@@ -1,0 +1,128 @@
+/* style.css – Premium, glassmorphism design */
+
+/* Global reset and font */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #0d0d2b, #1a1a40);
+  color: #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  cursor: pointer;
+  user-select: none;
+  color: #e0e0e0;
+}
+
+.checkbox-label input {
+  margin-right: 0.5rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: #4a90e2;
+}
+
+.signature-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.signature-container p {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+#sigPad {
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.clear-btn {
+  margin-top: 0.5rem;
+  background: transparent;
+  border: none;
+  color: #4a90e2;
+  cursor: pointer;
+  font-size: 0.9rem;
+  align-self: flex-end;
+}
+
+.clear-btn:hover {
+  text-decoration: underline;
+}
+
+.submit-btn {
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: #4a90e2;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.submit-btn:hover {
+  background: #357ab8;
+}
+
+.status {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+@media (prefers-color-scheme: light) {
+  html, body {
+    background: linear-gradient(135deg, #f0f4ff, #d9e2ff);
+    color: #333;
+  }
+  .container {
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+  }
+  .submit-btn {
+    background: #0066ff;
+  }
+  .submit-btn:hover {
+    background: #004ecc;
+  }
+}
